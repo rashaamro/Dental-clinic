@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>عيادتي | إدارة عيادة الأسنان</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="login" class="login-screen" aria-label="تسجيل الدخول">
+    <div class="login-card">
+      <div class="login-form-panel">
+        <div class="login-brand"><span id="loginMark"></span><strong>عيادة الأسنان</strong></div>
+        <div id="loginRoles" class="login-roles" role="group" aria-label="نوع المستخدم"></div>
+        <h1>أهلاً بك</h1>
+        <p id="loginSubtitle" class="login-subtitle">اختر نوع المستخدم للمتابعة إلى مساحة العمل</p>
+        <form id="loginForm">
+          <label id="loginLabel" for="loginName">الاسم</label>
+          <input id="loginName" autocomplete="off" placeholder="أدخل اسم العرض">
+          <button class="login-submit" type="submit">دخول العرض التجريبي</button>
+        </form>
+        <p class="login-note">نسخة محلية تجريبية لعرض واجهات العيادة</p>
+      </div>
+      <div class="login-art">
+        <div class="login-art-title">مواعيدك وزياراتك<br>بمكان واحد</div>
+        <svg class="tooth-art" viewBox="0 0 330 390" role="img" aria-label="رسم سن أبيض">
+          <defs>
+            <linearGradient id="enamel" x1=".18" y1=".05" x2=".85" y2=".92" gradientUnits="objectBoundingBox">
+              <stop offset="0" stop-color="#fff"/><stop offset=".36" stop-color="#f5fbff"/>
+              <stop offset=".66" stop-color="#d4e3f0"/><stop offset="1" stop-color="#91b2d1"/>
+            </linearGradient>
+            <radialGradient id="shine" cx=".32" cy=".2" r=".78">
+              <stop offset="0" stop-color="#fff" stop-opacity=".92"/>
+              <stop offset=".65" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="toothShadow" x="-35%" y="-25%" width="170%" height="165%"><feGaussianBlur stdDeviation="13"/></filter>
+            <filter id="softShine"><feGaussianBlur stdDeviation="3"/></filter>
+          </defs>
+          <path d="M154 51 C112 27 70 23 41 48 C12 72 13 111 23 147 C32 183 55 207 65 245 C76 282 80 340 104 356 C119 366 133 357 138 331 L149 280 C155 252 171 244 185 254 C201 266 204 302 216 329 C226 353 242 352 254 337 C271 313 269 268 278 230 C287 193 308 158 311 115 C315 72 300 31 268 19 C230 5 191 20 154 51Z" fill="#003d42" opacity=".35" transform="translate(0 16)" filter="url(#toothShadow)"/>
+          <path id="enamelShape" d="M154 51 C112 27 70 23 41 48 C12 72 13 111 23 147 C32 183 55 207 65 245 C76 282 80 340 104 356 C119 366 133 357 138 331 L149 280 C155 252 171 244 185 254 C201 266 204 302 216 329 C226 353 242 352 254 337 C271 313 269 268 278 230 C287 193 308 158 311 115 C315 72 300 31 268 19 C230 5 191 20 154 51Z" fill="url(#enamel)"/>
+          <use href="#enamelShape" fill="url(#shine)"/>
+          <path d="M263 43 C288 53 291 92 284 128 C281 145 275 159 270 167 C279 116 277 77 263 43Z" fill="white" opacity=".65" filter="url(#softShine)"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+  <div id="app" hidden>
+    <aside id="sidebar">
+      <div class="brand"><span class="brand-mark" id="brandMark"></span><div><strong>عيادتي</strong><small>نظام إدارة الأسنان</small></div></div>
+      <div class="nav-label">مساحة العمل</div>
+      <nav id="nav" aria-label="القائمة الرئيسية"></nav>
+      <div class="side-footer"><span class="dot"></span> نسخة تجريبية محلية</div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <button id="menu" class="icon-btn menu" aria-label="القائمة">☰</button>
+        <div class="crumb">مساحة العمل <span> / </span> <b id="crumb">نظرة عامة</b></div>
+        <div class="top-end"><span id="today"></span><label class="view-select">عرض العمل <select id="workspaceView" aria-label="عرض العمل التجريبي"><option value="admin">الإدارة</option><option value="doctor">الطبيب</option><option value="reception">الاستقبال</option><option value="patient">المريض</option></select></label><span class="avatar">ع</span><button id="exitView" class="secondary">خروج</button></div>
+      </header>
+      <section id="content" aria-live="polite"></section>
+    </main>
+  </div>
+  <dialog id="modal"><form id="entry"><div class="modal-head"><h2 id="modalTitle"></h2><button type="button" id="close" class="icon-btn" aria-label="إغلاق">×</button></div><div id="fields"></div><p id="error" role="alert"></p><button class="primary" type="submit">حفظ</button></form></dialog>
+  <div id="toast" role="status"></div>
+  <section id="receipt"></section>
+  <script defer src="app.js"></script>
+</body>
+</html>
